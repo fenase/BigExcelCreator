@@ -123,6 +123,79 @@ namespace BigExcelCreator.Test
         }
 
         [Test]
+        public void CreateSheetFromObjectNamesLiteralValidatorSheetsFromWorksheetAndColumn()
+        {
+            MemoryStream stream = new();
+            using (BigExcelWriter writer = new(stream))
+            {
+                writer.CreateSheetFromObject([new ListValidatorsModel()], "Lists");
+            }
+
+            using SpreadsheetDocument document = SpreadsheetDocument.Open(stream, false);
+            WorkbookPart workbookPart = document.WorkbookPart!;
+            Sheet targetSheet = workbookPart.Workbook!.Sheets!.ChildElements
+                .OfType<Sheet>()
+                .Single(sheet => sheet.Name?.Value == "Lists");
+            WorksheetPart targetPart = (WorksheetPart)workbookPart.GetPartById(targetSheet.Id!.Value!);
+            string[] auxiliarySheetNames = targetPart.Worksheet!.ChildElements
+                .OfType<DataValidations>()
+                .Single()
+                .ChildElements
+                .OfType<DataValidation>()
+                .Take(2)
+                .Select(validation => validation.Formula1!.Text.Split('!')[0].Trim('\''))
+                .ToArray();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(auxiliarySheetNames[0], Does.StartWith("ListsAllowedVa"));
+                Assert.That(auxiliarySheetNames[1], Does.StartWith("ListsBlankChoi"));
+            });
+        }
+
+        [Test]
+        public void CreateSheetFromObjectReusesTypeBasedListValidatorSheets()
+        {
+            MemoryStream stream = new();
+            using (BigExcelWriter writer = new(stream))
+            {
+                writer.CreateSheetFromObject([new TypeBasedListValidatorModel()], "First");
+                writer.CreateSheetFromObject([new TypeBasedListValidatorModel()], "Second");
+            }
+
+            using SpreadsheetDocument document = SpreadsheetDocument.Open(stream, false);
+            WorkbookPart workbookPart = document.WorkbookPart!;
+            Sheet[] sheets = workbookPart.Workbook!.Sheets!.ChildElements.OfType<Sheet>().ToArray();
+            DataValidation[][] validations = sheets
+                .Where(sheet => sheet.Name?.Value == "First" || sheet.Name?.Value == "Second")
+                .Select(sheet =>
+                {
+                    WorksheetPart worksheetPart = (WorksheetPart)workbookPart.GetPartById(sheet.Id!.Value!);
+                    return worksheetPart.Worksheet!.ChildElements
+                        .OfType<DataValidations>()
+                        .Single()
+                        .ChildElements
+                        .OfType<DataValidation>()
+                        .ToArray();
+                })
+                .ToArray();
+            string[] formulas = validations.SelectMany(sheetValidations => sheetValidations)
+                .Select(validation => validation.Formula1!.Text)
+                .ToArray();
+            Sheet auxiliarySheet = sheets.Single(sheet => sheet.State?.Value == SheetStateValues.VeryHidden);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(sheets, Has.Length.EqualTo(3));
+                Assert.That(auxiliarySheet.Name!.Value, Does.StartWith("ValidationYesNo"));
+                Assert.That(formulas, Has.Length.EqualTo(4));
+                Assert.That(formulas.Distinct().Count(), Is.EqualTo(1));
+            });
+
+            Assert.That(GetListValues(workbookPart, formulas[0]), Is.EqualTo(new[] { "Yes", "No" }));
+        }
+
+        [Test]
         public void CreateSheetFromObjectWritesEnumTextAndFallbackNames()
         {
             MemoryStream stream = new MemoryStream();
@@ -387,10 +460,12 @@ namespace BigExcelCreator.Test
         private sealed class ListValidatorsModel
         {
             [ExcelColumnOrder(0)]
+            [ExcelColumnName("Allowed Values")]
             [ExcelListValidator("Alpha", null!)]
             public string LiteralList { get; set; } = string.Empty;
 
             [ExcelColumnOrder(1)]
+            [ExcelColumnName("Blank Choice")]
             [ExcelListValidator()]
             public string EmptyLiteralList { get; set; } = string.Empty;
 
@@ -410,6 +485,21 @@ namespace BigExcelCreator.Test
             No,
 
             Pending
+        }
+
+        private enum YesNo
+        {
+            Yes,
+            No
+        }
+
+        private sealed class TypeBasedListValidatorModel
+        {
+            [ExcelListValidator(typeof(YesNo))]
+            public string First { get; set; } = string.Empty;
+
+            [ExcelListValidator(typeof(YesNo))]
+            public string Second { get; set; } = string.Empty;
         }
 
 #pragma warning disable S1144

@@ -4,6 +4,18 @@ namespace BigExcelCreator.Extensions
 {
     internal static class SheetExtensions
     {
+        internal static string CreateValidatorListSheetName(this Type validatorType)
+        {
+            const int maximumSheetNameLength = 31;
+            const int randomPartLength = 8;
+            const string prefix = "Validation";
+            string typePart = CreatePascalCaseValidatorListSheetNamePart(validatorType.Name);
+            typePart = LimitValidatorListSheetNamePart(typePart, maximumSheetNameLength - prefix.Length - randomPartLength);
+
+            string randomPart = Guid.NewGuid().ToString("N")[..randomPartLength].ToUpperInvariant();
+            return prefix + typePart + randomPart;
+        }
+
         internal static string CreateValidatorListSheetName(this string sheetName, string propertyName)
         {
             const int maximumSheetNameLength = 31;

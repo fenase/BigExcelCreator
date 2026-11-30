@@ -21,6 +21,20 @@ namespace BigExcelCreator
 {
     public partial class BigExcelWriter : IDisposable
     {
+        private readonly Dictionary<Type, List<ValidatorListSheetCacheEntry>> validatorListSheetCache = [];
+
+        private sealed class ValidatorListSheetCacheEntry
+        {
+            internal string[] Values { get; }
+            internal string Formula { get; }
+
+            internal ValidatorListSheetCacheEntry(string[] values, string formula)
+            {
+                Values = values;
+                Formula = formula;
+            }
+        }
+
         /// <summary>
         /// Creates a new sheet from a collection of objects, automatically mapping object properties to columns.
         /// </summary>
@@ -233,11 +247,41 @@ namespace BigExcelCreator
                     continue;
                 }
 
-                string hiddenSheetName = sheetName.CreateValidatorListSheetName(column.Name);
-                literalListValidatorFormulae[column] = CreateLiteralListValidationSheet(hiddenSheetName, listAttribute.Values);
+                literalListValidatorFormulae[column] = GetOrCreateLiteralListValidatorFormula(sheetName, column, listAttribute);
             }
 
             return literalListValidatorFormulae;
+        }
+
+        private string GetOrCreateLiteralListValidatorFormula(string sheetName, PropertyInfo column, ExcelListValidatorAttribute listAttribute)
+        {
+            Type validatorType = listAttribute.EnumType ?? listAttribute.SourceType;
+            if (validatorType is null)
+            {
+                string columnName = column.GetCustomAttributes(typeof(ExcelColumnNameAttribute), false)
+                    .Cast<ExcelColumnNameAttribute>()
+                    .FirstOrDefault()?.Name ?? column.Name;
+                string hiddenSheetName = sheetName.CreateValidatorListSheetName(columnName);
+                return CreateLiteralListValidationSheet(hiddenSheetName, listAttribute.Values);
+            }
+
+            if (!validatorListSheetCache.TryGetValue(validatorType, out List<ValidatorListSheetCacheEntry> cachedSheets))
+            {
+                cachedSheets = [];
+                validatorListSheetCache.Add(validatorType, cachedSheets);
+            }
+
+            ValidatorListSheetCacheEntry cachedSheet = cachedSheets.FirstOrDefault(
+                entry => entry.Values.SequenceEqual(listAttribute.Values, StringComparer.Ordinal));
+            if (cachedSheet is not null)
+            {
+                return cachedSheet.Formula;
+            }
+
+            string typeBasedSheetName = validatorType.CreateValidatorListSheetName();
+            string formula = CreateLiteralListValidationSheet(typeBasedSheetName, listAttribute.Values);
+            cachedSheets.Add(new ValidatorListSheetCacheEntry(listAttribute.Values, formula));
+            return formula;
         }
 
         private void AttachValidatorsToSheet<T>(
