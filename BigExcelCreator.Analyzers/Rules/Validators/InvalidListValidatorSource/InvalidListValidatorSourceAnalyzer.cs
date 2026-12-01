@@ -11,6 +11,16 @@ namespace BigExcelCreator.Analyzers.Rules.Validators.InvalidListValidatorSource
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public sealed class InvalidListValidatorSourceAnalyzer : DiagnosticAnalyzer
     {
+        private const string EnumTypeParameterName = "enumType";
+        private const string EnumerableMetadataName = "IEnumerable";
+        private const string SystemCollectionsNamespace = "System.Collections";
+        private const string SourceTypeParameterName = "sourceType";
+        private const string MemberNameParameterName = "memberName";
+        private const string SourceMemberDescription = "source member";
+        private const string TypeNameSeparator = ".";
+        private const string GenericTypeAritySuffix = "`1";
+        private const string GenericNamespaceSuffix = ".Generic";
+
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [InvalidListValidatorSourceDiagnostic.Descriptor];
 
         public override void Initialize(AnalysisContext context)
@@ -34,30 +44,44 @@ namespace BigExcelCreator.Analyzers.Rules.Validators.InvalidListValidatorSource
                 return;
             }
 
-            int typeIndex = GetParameterIndex(attribute, "enumType");
+            int typeIndex = GetParameterIndex(attribute, EnumTypeParameterName);
             if (typeIndex >= 0)
             {
-                if (GetTypeArgument(attribute, typeIndex) is not { TypeKind: TypeKind.Enum })
-                {
-                    Report(context, property, attribute, "enumType");
-                }
-
+                AnalyzeEnumType(context, property, attribute, typeIndex);
                 return;
             }
 
-            typeIndex = GetParameterIndex(attribute, "sourceType");
-            int memberIndex = GetParameterIndex(attribute, "memberName");
+            AnalyzeSourceType(context, property, attribute);
+        }
+
+        private static void AnalyzeEnumType(
+            SymbolAnalysisContext context,
+            IPropertySymbol property,
+            AttributeData attribute,
+            int typeIndex)
+        {
+            if (GetTypeArgument(attribute, typeIndex) is not { TypeKind: TypeKind.Enum })
+            {
+                Report(context, property, attribute, EnumTypeParameterName);
+            }
+        }
+
+        private static void AnalyzeSourceType(
+            SymbolAnalysisContext context,
+            IPropertySymbol property,
+            AttributeData attribute)
+        {
+            int typeIndex = GetParameterIndex(attribute, SourceTypeParameterName);
+            int memberIndex = GetParameterIndex(attribute, MemberNameParameterName);
             if (typeIndex < 0 || memberIndex < 0)
             {
                 return;
             }
 
-            if (GetTypeArgument(attribute, typeIndex) is not INamedTypeSymbol sourceType ||
-                memberIndex >= attribute.ConstructorArguments.Length ||
-                attribute.ConstructorArguments[memberIndex].Value is not string memberName ||
-                string.IsNullOrWhiteSpace(memberName))
+            if (!TryGetSourceMemberName(attribute, typeIndex, memberIndex, out INamedTypeSymbol? sourceType, out string? memberName) ||
+                sourceType is null || memberName is null)
             {
-                Report(context, property, attribute, "source member");
+                Report(context, property, attribute, SourceMemberDescription);
                 return;
             }
 
@@ -66,8 +90,22 @@ namespace BigExcelCreator.Analyzers.Rules.Validators.InvalidListValidatorSource
                 GetMemberReturnType(sourceMember) is not ITypeSymbol returnType ||
                 IsDefinitelyIncompatibleEnumerable(returnType))
             {
-                Report(context, property, attribute, sourceType.Name + "." + memberName);
+                Report(context, property, attribute, sourceType.Name + TypeNameSeparator + memberName);
             }
+        }
+
+        private static bool TryGetSourceMemberName(
+            AttributeData attribute,
+            int typeIndex,
+            int memberIndex,
+            out INamedTypeSymbol? sourceType,
+            out string? memberName)
+        {
+            sourceType = GetTypeArgument(attribute, typeIndex);
+            memberName = memberIndex < attribute.ConstructorArguments.Length
+                ? attribute.ConstructorArguments[memberIndex].Value as string
+                : null;
+            return sourceType is not null && !string.IsNullOrWhiteSpace(memberName);
         }
 
         private static int GetParameterIndex(AttributeData attribute, string parameterName)
@@ -142,18 +180,18 @@ namespace BigExcelCreator.Analyzers.Rules.Validators.InvalidListValidatorSource
             INamedTypeSymbol? enumerableOfT = namedType.AllInterfaces
                 .Concat(new[] { namedType })
                 .FirstOrDefault(candidate =>
-                    candidate.OriginalDefinition.MetadataName == "IEnumerable`1" &&
-                    candidate.OriginalDefinition.ContainingNamespace.ToDisplayString() == "System.Collections.Generic");
+                    candidate.OriginalDefinition.MetadataName == EnumerableMetadataName + GenericTypeAritySuffix &&
+                    candidate.OriginalDefinition.ContainingNamespace.ToDisplayString() == SystemCollectionsNamespace + GenericNamespaceSuffix);
             if (enumerableOfT is not null)
             {
                 return !IsStringOrEnum(enumerableOfT.TypeArguments[0]);
             }
 
-            bool implementsNonGenericEnumerable = namedType.MetadataName == "IEnumerable" &&
-                namedType.ContainingNamespace.ToDisplayString() == "System.Collections" ||
+            bool implementsNonGenericEnumerable = namedType.MetadataName == EnumerableMetadataName &&
+                namedType.ContainingNamespace.ToDisplayString() == SystemCollectionsNamespace ||
                 namedType.AllInterfaces.Any(candidate =>
-                    candidate.MetadataName == "IEnumerable" &&
-                    candidate.ContainingNamespace.ToDisplayString() == "System.Collections");
+                    candidate.MetadataName == EnumerableMetadataName &&
+                    candidate.ContainingNamespace.ToDisplayString() == SystemCollectionsNamespace);
             return !implementsNonGenericEnumerable && namedType.SpecialType != SpecialType.System_Object;
         }
 

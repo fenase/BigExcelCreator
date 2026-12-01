@@ -14,8 +14,30 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public sealed class InvalidConstantRangeAnalyzer : DiagnosticAnalyzer
     {
+        private const string RangeName = "range";
+        private const string SheetNameKind = "sheet name";
+        private const string CreateAndOpenSheetMethodName = "CreateAndOpenSheet";
+        private const string CreateSheetFromObjectMethodName = "CreateSheetFromObject";
+        private const string SheetNameParameterName = "name";
+        private const string SheetNameArgumentParameterName = "sheetName";
+        private const string RangeReferenceParameterName = "reference";
+        private const string RangeComponentPatternText = @"^\$?(?:[A-Za-z]+(?:\$?\d+)?|\d+)$";
+        private const string InvalidSheetNameCharacters = "\\/*[]:?";
+        private const string SheetNameEmptyReason = "Excel sheet names cannot be empty";
+        private const string SheetNameTooLongReason = "Excel sheet names cannot exceed 31 characters";
+        private const string SheetNameInvalidCharactersReason = "Excel sheet names cannot contain control characters or \\ / * [ ] : ?";
+        private const string RangeEmptyReason = "cell references cannot be empty";
+        private const string MultipleSheetSeparatorsReason = "a range can contain only one sheet separator";
+        private const string MissingSheetNameReason = "a sheet-qualified range must specify a sheet name";
+        private const string InvalidRangeComponentsReason = "the range must contain valid Excel cell, row, or column references";
+        private const string InconsistentRangeComponentsReason = "both ends of a range must use the same cell, whole-row, or whole-column form";
+        private const string ColumnLimitReason = "Excel supports columns only through XFD";
+        private const string RowLimitReason = "Excel row numbers must be between 1 and 1048576";
+        private const string AbsoluteReferenceMarker = "$";
+        private const string Digits = "0123456789";
+
         private static readonly Regex RangeComponentPattern = new(
-            @"^\$?(?:[A-Za-z]+(?:\$?\d+)?|\d+)$",
+            RangeComponentPatternText,
             RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(2));
 
@@ -39,37 +61,49 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
 
             foreach (IArgumentOperation argument in invocation.Arguments)
             {
-                context.CancellationToken.ThrowIfCancellationRequested();
-                IParameterSymbol? parameter = argument.Parameter;
-                if (parameter is null)
-                {
-                    continue;
-                }
-
-                bool isSheetName = invocation.TargetMethod.Name switch
-                {
-                    "CreateAndOpenSheet" => parameter.Name == "name",
-                    "CreateSheetFromObject" => parameter.Name == "sheetName",
-                    _ => false,
-                };
-                bool isRange = parameter.Name is "range" or "reference";
-                if (!isSheetName && !isRange)
-                {
-                    continue;
-                }
-
-                Optional<object?> constantValue = argument.Value.ConstantValue;
-                if (!constantValue.HasValue || constantValue.Value is not string value)
-                {
-                    continue;
-                }
-
-                string? reason = isSheetName ? GetInvalidSheetNameReason(value) : GetInvalidRangeReason(value);
-                if (reason is not null)
-                {
-                    Report(context, argument.Syntax.GetLocation(), isSheetName ? "sheet name" : "range", value, reason);
-                }
+                AnalyzeInvocationArgument(context, invocation, argument);
             }
+        }
+
+        private static void AnalyzeInvocationArgument(
+            OperationAnalysisContext context,
+            IInvocationOperation invocation,
+            IArgumentOperation argument)
+        {
+            context.CancellationToken.ThrowIfCancellationRequested();
+            string? kind = GetInvocationArgumentKind(invocation.TargetMethod.Name, argument.Parameter);
+            Optional<object?> constantValue = argument.Value.ConstantValue;
+            if (kind is null || !constantValue.HasValue || constantValue.Value is not string value)
+            {
+                return;
+            }
+
+            string? reason = kind == SheetNameKind ? GetInvalidSheetNameReason(value) : GetInvalidRangeReason(value);
+            if (reason is not null)
+            {
+                Report(context, argument.Syntax.GetLocation(), kind, value, reason);
+            }
+        }
+
+        private static string? GetInvocationArgumentKind(string methodName, IParameterSymbol? parameter)
+        {
+            if (parameter is null)
+            {
+                return null;
+            }
+
+            bool isSheetName = methodName switch
+            {
+                CreateAndOpenSheetMethodName => parameter.Name == SheetNameParameterName,
+                CreateSheetFromObjectMethodName => parameter.Name == SheetNameArgumentParameterName,
+                _ => false,
+            };
+            if (isSheetName)
+            {
+                return SheetNameKind;
+            }
+
+            return parameter.Name is RangeName or RangeReferenceParameterName ? RangeName : null;
         }
 
         private static void AnalyzeObjectCreation(OperationAnalysisContext context)
@@ -84,7 +118,7 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
             foreach (IArgumentOperation argument in creation.Arguments)
             {
                 context.CancellationToken.ThrowIfCancellationRequested();
-                if (argument.Parameter?.Name != "range")
+                if (argument.Parameter?.Name != RangeName)
                 {
                     continue;
                 }
@@ -92,7 +126,7 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
                 Optional<object?> constantValue = argument.Value.ConstantValue;
                 if (constantValue.HasValue && constantValue.Value is string value && GetInvalidRangeReason(value) is string reason)
                 {
-                    Report(context, argument.Syntax.GetLocation(), "range", value, reason);
+                    Report(context, argument.Syntax.GetLocation(), RangeName, value, reason);
                 }
             }
         }
@@ -101,18 +135,18 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                return "Excel sheet names cannot be empty";
+                return SheetNameEmptyReason;
             }
 
             string trimmed = value.Trim();
             if (trimmed.Length > 31)
             {
-                return "Excel sheet names cannot exceed 31 characters";
+                return SheetNameTooLongReason;
             }
 
-            if (trimmed.Any(character => character < ' ' || "\\/*[]:?".IndexOf(character) >= 0))
+            if (trimmed.Any(character => character < ' ' || InvalidSheetNameCharacters.IndexOf(character) >= 0))
             {
-                return "Excel sheet names cannot contain control characters or \\ / * [ ] : ?";
+                return SheetNameInvalidCharactersReason;
             }
 
             return null;
@@ -122,36 +156,49 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                return "cell references cannot be empty";
+                return RangeEmptyReason;
             }
 
             string range = value.Trim();
+            string? sheetReason = RemoveAndValidateSheetName(ref range);
+            return sheetReason ?? GetInvalidRangeComponentsReason(range);
+        }
+
+        private static string? RemoveAndValidateSheetName(ref string range)
+        {
             int separator = range.IndexOf('!');
-            if (separator >= 0)
+            if (separator < 0)
             {
-                if (separator != range.LastIndexOf('!'))
-                {
-                    return "a range can contain only one sheet separator";
-                }
-
-                string sheetName = range.Substring(0, separator);
-                if (string.IsNullOrWhiteSpace(sheetName))
-                {
-                    return "a sheet-qualified range must specify a sheet name";
-                }
-
-                if (GetInvalidSheetNameReason(sheetName) is string sheetReason)
-                {
-                    return sheetReason;
-                }
-
-                range = range.Substring(separator + 1);
+                return null;
             }
 
+            if (separator != range.LastIndexOf('!'))
+            {
+                return MultipleSheetSeparatorsReason;
+            }
+
+            string sheetName = range.Substring(0, separator);
+            if (string.IsNullOrWhiteSpace(sheetName))
+            {
+                return MissingSheetNameReason;
+            }
+
+            string? sheetReason = GetInvalidSheetNameReason(sheetName);
+            if (sheetReason is not null)
+            {
+                return sheetReason;
+            }
+
+            range = range.Substring(separator + 1);
+            return null;
+        }
+
+        private static string? GetInvalidRangeComponentsReason(string range)
+        {
             string[] components = range.Split(':');
             if (components.Length > 2 || components.Any(component => !RangeComponentPattern.IsMatch(component)))
             {
-                return "the range must contain valid Excel cell, row, or column references";
+                return InvalidRangeComponentsReason;
             }
 
             (string column, string row) first = GetColumnAndRow(components[0]);
@@ -159,19 +206,19 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
             if ((first.column.Length == 0) != (last.column.Length == 0) ||
                 (first.row.Length == 0) != (last.row.Length == 0))
             {
-                return "both ends of a range must use the same cell, whole-row, or whole-column form";
+                return InconsistentRangeComponentsReason;
             }
 
             if (first.column.Length > 0 &&
                 (GetColumnIndex(first.column) > 16384 || GetColumnIndex(last.column) > 16384))
             {
-                return "Excel supports columns only through XFD";
+                return ColumnLimitReason;
             }
 
             if (first.row.Length > 0 &&
                 (!IsValidRow(first.row) || !IsValidRow(last.row)))
             {
-                return "Excel row numbers must be between 1 and 1048576";
+                return RowLimitReason;
             }
 
             return null;
@@ -179,8 +226,8 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
 
         private static (string column, string row) GetColumnAndRow(string component)
         {
-            string normalized = component.Replace("$", string.Empty);
-            int firstDigit = normalized.IndexOfAny("0123456789".ToCharArray());
+            string normalized = component.Replace(AbsoluteReferenceMarker, string.Empty);
+            int firstDigit = normalized.IndexOfAny(Digits.ToCharArray());
             return firstDigit < 0
                 ? (normalized, string.Empty)
                 : (normalized.Substring(0, firstDigit), normalized.Substring(firstDigit));

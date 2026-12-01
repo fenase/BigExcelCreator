@@ -12,6 +12,10 @@ namespace BigExcelCreator.Analyzers.Rules.Validators.MissingSecondOperand
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public sealed class MissingSecondOperandAnalyzer : DiagnosticAnalyzer
     {
+        private const string BetweenOperatorName = "Between";
+        private const string NotBetweenOperatorName = "NotBetween";
+        private const string SecondOperandParameterName = "secondOperand";
+
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [MissingSecondOperandDiagnostic.Descriptor];
 
         public override void Initialize(AnalysisContext context)
@@ -32,42 +36,61 @@ namespace BigExcelCreator.Analyzers.Rules.Validators.MissingSecondOperand
             foreach (AttributeData attribute in property.GetAttributes())
             {
                 context.CancellationToken.ThrowIfCancellationRequested();
-                if (attribute.AttributeClass is not INamedTypeSymbol attributeType ||
-                    (AnalyzerUtilities.GetMetadataName(attributeType) != KnownTypeNames.ExcelIntegerValidatorAttribute &&
-                     AnalyzerUtilities.GetMetadataName(attributeType) != KnownTypeNames.ExcelDecimalValidatorAttribute) ||
-                    attribute.ConstructorArguments.Length < 2 ||
-                    attribute.ConstructorArguments[1].Type is not INamedTypeSymbol operatorType)
-                {
-                    continue;
-                }
-
-                IFieldSymbol? operatorField = operatorType.GetMembers().OfType<IFieldSymbol>()
-                    .FirstOrDefault(field => field.HasConstantValue && Equals(field.ConstantValue, attribute.ConstructorArguments[1].Value));
-                if (operatorField?.Name != "Between" && operatorField?.Name != "NotBetween")
+                if (!TryGetRangeOperator(attribute, out IFieldSymbol? operatorField) || operatorField is null)
                 {
                     continue;
                 }
 
                 AttributeSyntax? syntax = attribute.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken) as AttributeSyntax;
-                if (syntax?.ArgumentList is null)
+                if (syntax?.ArgumentList is not AttributeArgumentListSyntax argumentList || HasSecondOperand(argumentList))
                 {
                     continue;
                 }
 
-                bool hasSecondOperand = syntax.ArgumentList.Arguments.Any(argument =>
-                    argument.NameColon?.Name.Identifier.ValueText == "secondOperand") ||
-                    syntax.ArgumentList.Arguments.Count(argument => argument.NameColon is null && argument.NameEquals is null) >= 6;
-                if (hasSecondOperand)
-                {
-                    continue;
-                }
-
-                context.ReportDiagnostic(Diagnostic.Create(
-                    MissingSecondOperandDiagnostic.Descriptor,
-                    syntax.GetLocation(),
-                    property.Name,
-                    operatorField.Name));
+                Report(context, property, syntax, operatorField);
             }
+        }
+
+        private static bool TryGetRangeOperator(AttributeData attribute, out IFieldSymbol? operatorField)
+        {
+            operatorField = null;
+            if (attribute.AttributeClass is not INamedTypeSymbol attributeType)
+            {
+                return false;
+            }
+
+            string metadataName = AnalyzerUtilities.GetMetadataName(attributeType);
+            if ((metadataName != KnownTypeNames.ExcelIntegerValidatorAttribute &&
+                 metadataName != KnownTypeNames.ExcelDecimalValidatorAttribute) ||
+                attribute.ConstructorArguments.Length < 2 ||
+                attribute.ConstructorArguments[1].Type is not INamedTypeSymbol operatorType)
+            {
+                return false;
+            }
+
+            operatorField = operatorType.GetMembers().OfType<IFieldSymbol>()
+                .FirstOrDefault(field => field.HasConstantValue && Equals(field.ConstantValue, attribute.ConstructorArguments[1].Value));
+            return operatorField?.Name is BetweenOperatorName or NotBetweenOperatorName;
+        }
+
+        private static bool HasSecondOperand(AttributeArgumentListSyntax argumentList)
+        {
+            return argumentList.Arguments.Any(argument =>
+                argument.NameColon?.Name.Identifier.ValueText == SecondOperandParameterName) ||
+                argumentList.Arguments.Count(argument => argument.NameColon is null && argument.NameEquals is null) >= 6;
+        }
+
+        private static void Report(
+            SymbolAnalysisContext context,
+            IPropertySymbol property,
+            AttributeSyntax syntax,
+            IFieldSymbol operatorField)
+        {
+            context.ReportDiagnostic(Diagnostic.Create(
+                MissingSecondOperandDiagnostic.Descriptor,
+                syntax.GetLocation(),
+                property.Name,
+                operatorField.Name));
         }
     }
 }
