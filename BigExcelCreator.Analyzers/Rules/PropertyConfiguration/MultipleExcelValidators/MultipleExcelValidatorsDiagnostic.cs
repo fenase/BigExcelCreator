@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.PropertyConfiguration.MultipleExcelVal
 {
     internal static class MultipleExcelValidatorsDiagnostic
     {
+        private const string RuleId = "BIGEXCEL0001";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL0001",
+            RuleId,
             "Multiple Excel validators",
             "Property '{0}' has multiple Excel validators; the writer can apply only one rule per generated Excel column, so the resulting workbook would omit validations.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

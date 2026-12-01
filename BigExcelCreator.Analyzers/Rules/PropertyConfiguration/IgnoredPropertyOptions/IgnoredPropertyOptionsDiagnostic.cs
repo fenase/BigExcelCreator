@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.PropertyConfiguration.IgnoredPropertyO
 {
     internal static class IgnoredPropertyOptionsDiagnostic
     {
+        private const string RuleId = "BIGEXCEL0005";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL0005",
+            RuleId,
             "Configuration on ignored property",
             "Property '{0}' is ignored, so '{1}' will not be applied to the generated Excel sheet.",
             "Usage",
             DiagnosticSeverity.Info,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

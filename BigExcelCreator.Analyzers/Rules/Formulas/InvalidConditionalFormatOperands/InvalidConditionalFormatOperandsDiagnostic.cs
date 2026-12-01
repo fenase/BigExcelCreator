@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.Formulas.InvalidConditionalFormatOpera
 {
     internal static class InvalidConditionalFormatOperandsDiagnostic
     {
+        private const string RuleId = "BIGEXCEL2002";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL2002",
+            RuleId,
             "Conditional-format operands are invalid",
             "Conditional formatting on property '{0}' uses operator '{1}' but {2}; the writer will reject the rule, so Excel will not apply the requested formatting.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

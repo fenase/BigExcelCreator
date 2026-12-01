@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.PropertyConfiguration.DuplicateColumnN
 {
     internal static class DuplicateColumnNameDiagnostic
     {
+        private const string RuleId = "BIGEXCEL0003";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL0003",
+            RuleId,
             "Duplicate Excel column name",
             "Properties '{0}' and '{1}' produce the same Excel header '{2}'; users may not be able to distinguish the columns in the generated sheet.",
             "Usage",
             DiagnosticSeverity.Warning,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

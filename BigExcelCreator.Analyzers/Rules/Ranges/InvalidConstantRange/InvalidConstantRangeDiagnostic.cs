@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.Ranges.InvalidConstantRange
 {
     internal static class InvalidConstantRangeDiagnostic
     {
+        private const string RuleId = "BIGEXCEL4001";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL4001",
+            RuleId,
             "Invalid constant sheet name or range",
             "Constant {0} '{1}' is invalid because {2}; the writer will reject it or Excel may not open the generated workbook.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

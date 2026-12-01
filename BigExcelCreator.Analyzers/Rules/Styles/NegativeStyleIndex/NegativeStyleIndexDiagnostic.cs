@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.Styles.NegativeStyleIndex
 {
     internal static class NegativeStyleIndexDiagnostic
     {
+        private const string RuleId = "BIGEXCEL3001";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL3001",
+            RuleId,
             "Style index cannot be negative",
             "Style index {0} on '{1}' is negative; sheet generation will reject it instead of applying the requested style.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.PropertyConfiguration.EnumTextProperty
 {
     internal static class EnumTextPropertyTypeDiagnostic
     {
+        private const string RuleId = "BIGEXCEL0006";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL0006",
+            RuleId,
             "Enum text requires an enum property",
             "Property '{0}' uses EnumText with CLR type '{1}'; export will fail because only enum values can be formatted as enum text.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.PropertyConfiguration.DuplicateColumnO
 {
     internal static class DuplicateColumnOrderDiagnostic
     {
+        private const string RuleId = "BIGEXCEL0002";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL0002",
+            RuleId,
             "Duplicate Excel column order",
             "Properties '{0}' and '{1}' share Excel column order {2}; tied columns are ordered alphabetically by property name, which may differ from the intended column layout.",
             "Usage",
             DiagnosticSeverity.Warning,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

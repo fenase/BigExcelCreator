@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.Formulas.EmptyFormula
 {
     internal static class EmptyFormulaDiagnostic
     {
+        private const string RuleId = "BIGEXCEL2001";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL2001",
+            RuleId,
             "Formula must not be empty",
             "Formula on property '{0}' is empty; Excel cannot apply the requested validation or formatting, and sheet generation may fail.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }

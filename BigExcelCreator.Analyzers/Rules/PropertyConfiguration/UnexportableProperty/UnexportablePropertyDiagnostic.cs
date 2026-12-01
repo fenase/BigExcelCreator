@@ -7,12 +7,15 @@ namespace BigExcelCreator.Analyzers.Rules.PropertyConfiguration.UnexportableProp
 {
     internal static class UnexportablePropertyDiagnostic
     {
+        private const string RuleId = "BIGEXCEL0004";
+
         internal static readonly DiagnosticDescriptor Descriptor = new(
-            "BIGEXCEL0004",
+            RuleId,
             "Property cannot be exported",
             "Property '{0}' cannot be exported because {1}; creating the sheet will fail at runtime.",
             "Usage",
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true);
+            isEnabledByDefault: true,
+            helpLinkUri: DocsHelper.GetDocsUrl(RuleId));
     }
 }
