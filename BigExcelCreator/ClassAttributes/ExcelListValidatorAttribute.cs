@@ -100,7 +100,7 @@ namespace BigExcelCreator.ClassAttributes
         public bool ShowErrorMessage { get; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelListValidatorAttribute"/> class with literal values.
+        /// Creates <see cref="ExcelListValidatorAttribute"/> with literal values.
         /// </summary>
         /// <param name="values">The literal values accepted by the validation.</param>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="values"/> is <c>null</c>.</exception>
@@ -110,7 +110,7 @@ namespace BigExcelCreator.ClassAttributes
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelListValidatorAttribute"/> class with literal values and display options.
+        /// Creates <see cref="ExcelListValidatorAttribute"/> with literal values and display options.
         /// </summary>
         /// <param name="allowBlank">Whether blank values are allowed.</param>
         /// <param name="showInputMessage">Whether the Excel input message is shown.</param>
@@ -126,7 +126,7 @@ namespace BigExcelCreator.ClassAttributes
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelListValidatorAttribute"/> class using all members of an <see cref="Enum"/> type.
+        /// Creates <see cref="ExcelListValidatorAttribute"/> using all members of an <see cref="Enum"/> type.
         /// </summary>
         /// <param name="enumType">The <see cref="Enum"/> type whose values populate the list.</param>
         /// <param name="useDisplayName">Whether to resolve <c>DisplayAttribute.Name</c> when defined; defaults to <c>true</c>.</param>
@@ -152,7 +152,7 @@ namespace BigExcelCreator.ClassAttributes
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelListValidatorAttribute"/> class using all members of an <see cref="Enum"/> type and display options.
+        /// Creates <see cref="ExcelListValidatorAttribute"/> using all members of an <see cref="Enum"/> type and display options.
         /// </summary>
         /// <param name="allowBlank">Whether blank values are allowed.</param>
         /// <param name="showInputMessage">Whether the Excel input message is shown.</param>
@@ -185,7 +185,7 @@ namespace BigExcelCreator.ClassAttributes
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelListValidatorAttribute"/> class using values resolved from a static member.
+        /// Creates <see cref="ExcelListValidatorAttribute"/> using values resolved from a static member.
         /// </summary>
         /// <param name="sourceType">The <see cref="Type"/> containing the static property, field, or parameterless method.</param>
         /// <param name="memberName">The name of the static member returning an <see cref="IEnumerable{T}"/> of <see cref="string"/> or <see cref="Enum"/> values.</param>
@@ -208,7 +208,7 @@ namespace BigExcelCreator.ClassAttributes
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelListValidatorAttribute"/> class using values resolved from a static member and display options.
+        /// Creates <see cref="ExcelListValidatorAttribute"/> using values resolved from a static member and display options.
         /// </summary>
         /// <param name="allowBlank">Whether blank values are allowed.</param>
         /// <param name="showInputMessage">Whether the Excel input message is shown.</param>

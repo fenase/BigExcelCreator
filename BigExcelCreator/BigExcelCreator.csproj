@@ -3,11 +3,11 @@
 	<PropertyGroup>
 		<TargetFrameworks>netstandard2.0;net35;net40;net46;net48;net8.0;net10.0</TargetFrameworks>
 		<GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-		<Title>Create large Excel files with stylesheet Quickly using SAX</Title>
-		<Description>Create Excel files using OpenXML SAX with styling.
-This is specially useful when trying to write tens of thousands of rows.</Description>
+		<Title>BigExcelCreator - Large Excel Workbook Writer with Open XML SAX</Title>
+		<Description>Generate large .xlsx workbooks in .NET using Open XML SAX writing.
+Supports incremental row-by-row writing, text, number and formula cells, styling, shared strings, object-to-sheet export, data validation, conditional formatting, and common write-order and range checks.</Description>
 		<Authors>Federico Seckel</Authors>
-		<PackageTags>Excel;SAX;OpenXML;</PackageTags>
+		<PackageTags>Excel;XLSX;OpenXML;Open XML;SAX;large datasets;export;spreadsheet;workbook</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<EnableNETAnalyzers>True</EnableNETAnalyzers>

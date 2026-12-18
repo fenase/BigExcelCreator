@@ -1,17 +1,31 @@
 # Big Excel Creator
 
-Create Excel files using OpenXML SAX with styling.
-This is specially useful when trying to output thousands of rows.
+Create styled Excel workbooks using Open XML SAX writing,
+for writing worksheets with many rows.
 
-The idea behind this package is to be a basic easy-to-use wrapper around a reduced subset of functions of 
-[DocumentFormat.OpenXml](https://www.nuget.org/packages/DocumentFormat.OpenXml)
-aimed towards generating large excel files as fast as possible using the SAX method for writing.
+BigExcelCreator wraps a subset of
+[DocumentFormat.OpenXml](https://www.nuget.org/packages/DocumentFormat.OpenXml),
+for incremental workbook generation.
+It can detect common SAX writing-order errors
+(for example, writing a cell outside the current sheet) and throw an exception;
+this helps avoid some invalid workbooks.
 
-At the same time, this writer should prevent you from creating an invalid file
-(i.e.: a file generated without any errors, but unable to be opened).
-Since the most common reason for a file to become corrupted when creating it using SAX is out-of-order instructions
-(i.e.: writing to a cell outside a sheet), this package should detect that, and throw an exception.
+## When to use BigExcelCreator
 
+Use BigExcelCreator when a .NET application needs to create `.xlsx` files
+by exporting large datasets, write rows incrementally,
+or map a collection of objects to a worksheet.
+It includes spreadsheet features such as styles, formulas, shared strings,
+data validation, conditional formatting, and checks for common writing-order and range mistakes.
+
+Unlike an approach that builds an entire worksheet as an in-memory object tree before saving,
+SAX writing emits worksheet data incrementally and can reduce memory pressure.
+This may help when investigating a minimal RAM footprint or avoiding an `OutOfMemoryException`,
+but actual memory use depends on the data, options, and application.
+
+BigExcelCreator is a workbook writer,
+not a general-purpose library for reading or editing existing workbooks.
+It is licensed under **BSD-3-Clause**.
 
 | [More info](https://fenase.github.io/projects/BigExcelCreator) | [API](https://fenase.github.io/BigExcelCreator/api/BigExcelCreator.html) |
 |---|---|
@@ -42,21 +56,21 @@ Since the most common reason for a file to become corrupted when creating it usi
 # Table of Contents
 
 - [Usage](#usage)
-  - [Shared Strings](#shared-strings)
+  - [Shared strings](#shared-strings)
   - [Creating sheets from objects](#creating-sheets-from-objects)
-- [Data Validation](#data-validation)
+- [Data validation](#data-validation)
 - [Styling and formatting](#styling-and-formatting)
   - [Column formatting](#column-formatting)
-  - [Hide Sheet](#hide-sheet)
-  - [Merge Cells](#merge-cells)
+  - [Hide sheet](#hide-sheet)
+  - [Merge cells](#merge-cells)
   - [Styling](#styling)
   - [Comments](#comments)
   - [Autofilter](#autofilter)
-  - [Conditional Formatting](#conditional-formatting)
+  - [Conditional formatting](#conditional-formatting)
     - [Formula](#formula)
     - [Cell Is](#cell-is)
-    - [Duplicated Values](#duplicated-values)
-- [Page Layout](#page-layout)
+    - [Duplicated values](#duplicated-values)
+- [Page layout](#page-layout)
   - [Sheet options](#sheet-options)
     - [Gridlines](#gridlines)
     - [Headings](#headings)
@@ -65,7 +79,7 @@ Since the most common reason for a file to become corrupted when creating it usi
 # Usage
 
 > To see a working example, see the [example code](https://github.com/fenase/BigExcelCreator/blob/main/Example/Program.cs) 
-> on gitHub, part of the vs solution.
+> from GitHub, part of the Visual Studio solution.
 
 1. Instantiate class `BigExcelWriter` using either a file path or a stream (`MemoryStream` is recommended).
 2. Open a new Sheet using `CreateAndOpenSheet`
@@ -75,7 +89,7 @@ Since the most common reason for a file to become corrupted when creating it usi
     > Alternatively, you can use `WriteTextRow` to write an entire row at once, using the same format.
     
     > Text cells can be written using the shared strings table, which can reduce the generated file size.
-    > See [Shared Strings](#shared-strings) below.
+    > See [Shared strings](#shared-strings) below.
 
     > If you are exporting a collection of objects, use `CreateSheetFromObject`.
     > See [Creating sheets from objects](#creating-sheets-from-objects) for object-based export and configuration.
@@ -87,10 +101,10 @@ Since the most common reason for a file to become corrupted when creating it usi
 7. Use `CloseSheet` to finish.
 8. If needed, repeat steps 2 -> 5 to write to another sheet
 
-## Shared Strings
+## Shared strings
 
 If the same text appears across different sheets, using the shared strings table may help reduce the generated file size.
-In order to do this, simply set to `true` the `useSharedStrings` parameter when calling `WriteTextCell` or `WriteTextRow`.
+Set the `useSharedStrings` parameter to `true` when calling `WriteTextCell` or `WriteTextRow`.
 
 If you use object export with `CreateSheetFromObject`, enable `useSharedStringsOnTextData` for the same shared-string optimization. See [Creating sheets from objects](#creating-sheets-from-objects).
 
@@ -198,7 +212,7 @@ using (BigExcelWriter excel = new(stream))
 ```
 
 
-# Data Validation
+# Data validation
 
 Use `AddListValidator` to restrict, to a list defined in a formula,
 possible values to be written to a cell by an user.
@@ -255,7 +269,7 @@ excel.CreateAndOpenSheet("Sheet Name", cols);
 ```
 
 
-## Hide Sheet
+## Hide sheet
 
 `CreateAndOpenSheet` accepts as third parameter a `SheetStateValues` variable.
 * `SheetStateValues.Visible` (default): Sheet is visible
@@ -265,9 +279,9 @@ excel.CreateAndOpenSheet("Sheet Name", cols);
 When exporting collections with `CreateSheetFromObject`, you can also control sheet visibility using the same `SheetStateValues` parameter. See [Creating sheets from objects](#creating-sheets-from-objects).
 
 
-## Merge Cells
+## Merge cells
 
-In order to merge a range of cells while a sheet is open, use `MergeCells` with a range.
+Use `MergeCells` to merge a cell range while a sheet is open.
 ```c#
 excel.MergeCells("A1:A5");
 ```
@@ -312,7 +326,7 @@ border1 = new Border(
 numberingFormat1 = new NumberingFormat { NumberFormatId = 164, FormatCode = "0,.00;(0,.00)" };
 ```
 
-After that, a new style list can be created and new styles inserted. Remember to name you styles.
+After that, a new style list can be created and new styles inserted. Name your styles.
 ```c#
 StyleList list = new StyleList();
 string name1 = "name1";
@@ -328,7 +342,7 @@ Then, when writing a cell, you can use the name given earlier to format it.
 ```c#
 MemoryStream stream = new MemoryStream();
 using (BigExcelWriter excel = new(stream,
-                                    DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook
+                                    DocumentFormat.OpenXml.SpreadsheetDocumentType.Workbook,
                                     stylesheet: list.GetStylesheet()))
 {
     int index_style_name1 = list.GetIndexByName(name1);
@@ -343,7 +357,7 @@ using (BigExcelWriter excel = new(stream,
 ```
 
 
-> If you're planning to use [Conditional Formatting](#conditional-formatting), you must also create differential styles here.
+> If you're planning to use [Conditional formatting](#conditional-formatting), you must also create differential styles here.
 > To do so, follow the same instructions as above, replacing `NewStyle` with `NewDifferentialStyle`.
 > 
 > All parameters of `NewDifferentialStyle` are optional, except `name`. Of the optional parameters, at least one must be present.
@@ -356,7 +370,7 @@ list.NewDifferentialStyle("RED", font: new Font(new Color { Rgb = new HexBinaryV
 
 ## Comments
 
-In order to add a note (formerly known as comment) to a cell, while a sheet is open, call the `Comment` method.
+Call `Comment` to add a note (formerly known as a comment) to an open sheet.
 
 ```c#
 excel.CreateAndOpenSheet("Sheet Name");
@@ -376,7 +390,7 @@ excel.CloseSheet();
 
 ## Autofilter
 
-In order to add an Autofilter, call `AddAutofilter` while on a sheet.
+Call `AddAutofilter` while a sheet is open to add an autofilter.
 ```c#
 excel.BeginRow();
 // ...
@@ -385,9 +399,9 @@ excel.AddAutofilter(range); // Range's height must be 1. Example: A1:J1
 excel.EndRow();
 ```
 
-## Conditional Formatting
+## Conditional formatting
 
-In order to use conditional formatting, you should define Differential styles (see [Styling](#styling))
+Define differential styles before using conditional formatting (see [Styling](#styling)).
 
 > On every case below:
 > - `reference` => A range of cells to apply the conditional formatting to
@@ -420,7 +434,7 @@ excel.AddConditionalFormattingCellIs("A1:A20", ConditionalFormattingOperatorValu
 excel.AddConditionalFormattingCellIs("A1:A20", ConditionalFormattingOperatorValues.Between, "3", styleList.GetIndexDifferentialByName("RED"), "7");
 ```
 
-### Duplicated Values
+### Duplicated values
 
 Format duplicated values using `AddConditionalFormattingDuplicatedValues`
 
@@ -429,7 +443,7 @@ excel.AddConditionalFormattingDuplicatedValues("A1:A10", styleList.GetIndexDiffe
 ```
 
 
-# Page Layout
+# Page layout
 
 ## Sheet options
 

@@ -62,7 +62,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteFormulaCell(string formula, string styleName)
             => WriteFormulaCell(formula, GetFormatFromStyleName(styleName));
@@ -98,7 +98,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteFormulaRow(IEnumerable<string> formulas, string styleName, bool hidden = false)
             => WriteFormulaRow(formulas, GetFormatFromStyleName(styleName), hidden);
     }

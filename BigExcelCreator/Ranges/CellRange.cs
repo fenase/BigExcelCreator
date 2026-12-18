@@ -212,7 +212,7 @@ namespace BigExcelCreator.Ranges
 #endif
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CellRange"/> class using coordinates indexes.
+        /// Creates <see cref="CellRange"/> using coordinates indexes.
         /// <remarks>This creates a single cell range</remarks>
         /// </summary>
         /// <param name="column">The column of the cell range.</param>
@@ -227,7 +227,7 @@ namespace BigExcelCreator.Ranges
         { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CellRange"/> class using coordinates indexes.
+        /// Creates <see cref="CellRange"/> using coordinates indexes.
         /// <remarks>This creates a single cell range</remarks>
         /// </summary>
         /// <param name="column">The column of the cell range.</param>
@@ -246,7 +246,7 @@ namespace BigExcelCreator.Ranges
         { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CellRange"/> class using coordinates indexes.
+        /// Creates <see cref="CellRange"/> using coordinates indexes.
         /// </summary>
         /// <param name="startingColumn">The starting column of the cell range.</param>
         /// <param name="startingRow">The starting row of the cell range.</param>
@@ -264,7 +264,7 @@ namespace BigExcelCreator.Ranges
         { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CellRange"/> class using coordinates indexes.
+        /// Creates <see cref="CellRange"/> using coordinates indexes.
         /// </summary>
         /// <param name="startingColumn">The starting column of the cell range.</param>
         /// <param name="fixedStartingColumn">Indicates whether the starting column is fixed.</param>
@@ -312,7 +312,7 @@ namespace BigExcelCreator.Ranges
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CellRange"/> class from a string representation of a range.
+        /// Creates <see cref="CellRange"/> from a string representation of a range.
         /// </summary>
         /// <param name="range">The range string to initialize the cell range.</param>
         /// <exception cref="ArgumentNullException">If <paramref name="range"/> is null</exception>

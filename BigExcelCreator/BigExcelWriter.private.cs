@@ -327,7 +327,7 @@ namespace BigExcelCreator
             if (name.IsNullOrWhiteSpace()) { throw new StyleNameMustBeProvidedException(); }
             if (!AllowedStyleModes.HasFlag(StyleModes.Name))
             {
-                throw new StyleListNotAvailableException("In order to use named styles, a StyleList must be provided in the constructor");
+                throw new StyleListNotAvailableException("Named styles require a StyleList in the constructor");
             }
 
             int styleIndex = StyleList.GetIndexByName(name);
@@ -340,7 +340,7 @@ namespace BigExcelCreator
             if (name.IsNullOrWhiteSpace()) { throw new StyleNameMustBeProvidedException(); }
             if (!AllowedStyleModes.HasFlag(StyleModes.Name))
             {
-                throw new StyleListNotAvailableException("In order to use named styles, a StyleList must be provided in the constructor");
+                throw new StyleListNotAvailableException("Named styles require a StyleList in the constructor");
             }
 
             int styleIndex = StyleList.GetIndexDifferentialByName(name);

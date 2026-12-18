@@ -20,15 +20,15 @@ namespace BigExcelCreator
         /// Writes a text cell to the currently open row in the sheet.
         /// </summary>
         /// <remarks>
-        /// In order to use this method, a style list must be provided to the <see cref="BigExcelWriter"/> instance.
+        /// This method requires a style list on the <see cref="BigExcelWriter"/> instance.
         /// </remarks>
         /// <param name="text">The text to write in the cell.</param>
         /// <param name="styleName">The style name to apply to the cell.</param>
-        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This might help reduce the output file size when the same text is shared multiple times among sheets. Default is false.</param>
+        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This can reduce the output file size when the same text is repeated across sheets. Default is false.</param>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteTextCell(string text, string styleName, bool useSharedStrings = false)
             => WriteTextCell(text, GetFormatFromStyleName(styleName), useSharedStrings);
 
@@ -37,7 +37,7 @@ namespace BigExcelCreator
         /// </summary>
         /// <param name="text">The text to write in the cell.</param>
         /// <param name="format">The format index to apply to the cell. Default is 0. See <see cref="Styles.StyleList.GetIndexByName(string)"/>.</param>
-        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This might help reduce the output file size when the same text is shared multiple times among sheets. Default is false.</param>
+        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This can reduce the output file size when the same text is repeated across sheets. Default is false.</param>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="format"/> is less than 0</exception>
         public void WriteTextCell(string text, int format = 0, bool useSharedStrings = false)
@@ -97,7 +97,7 @@ namespace BigExcelCreator
         /// <param name="texts">The collection of text strings to write in the row.</param>
         /// <param name="format">The format index to apply to each cell. Default is 0. See <see cref="Styles.StyleList.GetIndexByName(string)"/></param>
         /// <param name="hidden">Indicates whether the row should be hidden. Default is false.</param>
-        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This might help reduce the output file size when the same text is shared multiple times among sheets. Default is false.</param>
+        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This can reduce the output file size when the same text is repeated across sheets. Default is false.</param>
         /// <exception cref="ArgumentNullException">Thrown when the texts collection is null.</exception>
         /// <exception cref="NoOpenSheetException">Thrown when there is no open sheet to write a row to.</exception>
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
@@ -118,13 +118,13 @@ namespace BigExcelCreator
         /// <param name="texts">The collection of text strings to write in the row.</param>
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <param name="hidden">Indicates whether the row should be hidden. Default is false.</param>
-        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This might help reduce the output file size when the same text is shared multiple times among sheets. Default is false.</param>
+        /// <param name="useSharedStrings">Indicates whether to write the value to the shared strings table. This can reduce the output file size when the same text is repeated across sheets. Default is false.</param>
         /// <exception cref="ArgumentNullException">Thrown when the texts collection is null.</exception>
         /// <exception cref="NoOpenSheetException">Thrown when there is no open sheet to write a row to.</exception>
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteTextRow(IEnumerable<string> texts, string styleName, bool hidden = false, bool useSharedStrings = false)
             => WriteTextRow(texts, GetFormatFromStyleName(styleName), hidden, useSharedStrings);
     }

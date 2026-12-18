@@ -21,7 +21,7 @@ namespace BigExcelCreator.ClassAttributes
         public int Width { get; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExcelColumnWidthAttribute"/> class.
+        /// Creates <see cref="ExcelColumnWidthAttribute"/>.
         /// </summary>
         /// <param name="width">The width of the Excel column. Must be non-negative.</param>
         /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="width"/> is negative.</exception>

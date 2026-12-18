@@ -33,7 +33,7 @@ namespace BigExcelCreator.Styles
 
         /// <summary>
         /// Differential styles.
-        /// <para>Used in COnditional formatting</para>
+        /// <para>Used in Conditional formatting</para>
         /// </summary>
         public IList<DifferentialStyleElement> DifferentialStyleElements { get; } = [];
 
@@ -140,7 +140,7 @@ namespace BigExcelCreator.Styles
         }
 
         /// <summary>
-        /// Generates, stores and returns a new style
+        /// Creates and adds a style
         /// </summary>
         /// <param name="font"><see cref="Font"/></param>
         /// <param name="fill"><see cref="Fill"/></param>
@@ -152,7 +152,7 @@ namespace BigExcelCreator.Styles
             => NewStyle(font, fill, border, numberingFormat, name, out _);
 
         /// <summary>
-        /// Generates, stores and returns a new style
+        /// Creates and adds a style
         /// </summary>
         /// <param name="font"><see cref="Font"/></param>
         /// <param name="fill"><see cref="Fill"/></param>
@@ -165,7 +165,7 @@ namespace BigExcelCreator.Styles
             => NewStyle(font, fill, border, numberingFormat, null, name, out styleIndex);
 
         /// <summary>
-        /// Generates, stores and returns a new style
+        /// Creates and adds a style
         /// </summary>
         /// <param name="font"><see cref="Font"/></param>
         /// <param name="fill"><see cref="Fill"/></param>
@@ -178,7 +178,7 @@ namespace BigExcelCreator.Styles
             => NewStyle(font, fill, border, numberingFormat, alignment, name, out _);
 
         /// <summary>
-        /// Generates, stores and returns a new style
+        /// Creates and adds a style
         /// </summary>
         /// <param name="font"><see cref="Font"/></param>
         /// <param name="fill"><see cref="Fill"/></param>
@@ -208,7 +208,7 @@ namespace BigExcelCreator.Styles
         }
 
         /// <summary>
-        /// Generates, stores and returns a new style.
+        /// Creates and adds a style.
         /// </summary>
         /// <remarks>
         /// <para>If the inserted indexes don't exist when the stylesheet is generated, the file might fail to open</para>
@@ -227,7 +227,7 @@ namespace BigExcelCreator.Styles
             => NewStyle(fontId, fillId, borderId, numberingFormatId, alignment, name, out _);
 
         /// <summary>
-        /// Generates, stores and returns a new style.
+        /// Creates and adds a style.
         /// </summary>
         /// <remarks>
         /// <para>If the inserted indexes don't exist when the stylesheet is generated, the file might fail to open</para>
@@ -260,7 +260,7 @@ namespace BigExcelCreator.Styles
         }
 
         /// <summary>
-        /// Generates, stores and returns a new differential style
+        /// Creates and adds a differential style
         /// </summary>
         /// <param name="name">A unique name to find the inserted style later</param>
         /// <param name="font"><see cref="Font"/></param>
@@ -273,7 +273,7 @@ namespace BigExcelCreator.Styles
             => NewDifferentialStyle(name, out _, font, fill, border, numberingFormat, alignment);
 
         /// <summary>
-        /// Generates, stores and returns a new differential style
+        /// Creates and adds a differential style
         /// </summary>
         /// <param name="name">A unique name to find the inserted style later</param>
         /// <param name="styleIndex">The index of the newly created differential style</param>

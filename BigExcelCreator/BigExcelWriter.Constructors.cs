@@ -16,15 +16,15 @@ namespace BigExcelCreator
     public partial class BigExcelWriter : IDisposable
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream and spreadsheet document type.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream and spreadsheet document type.
         /// </summary>
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// 
         /// <param name="stream">The stream to write the Excel document to.</param>
         public BigExcelWriter(Stream stream)
         : this(stream, SpreadsheetDocumentType.Workbook) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream and spreadsheet document type.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream and spreadsheet document type.
         /// </summary>
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -32,25 +32,25 @@ namespace BigExcelCreator
         : this(stream, spreadsheetDocumentType, false) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, and stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, and stylesheet.
         /// </summary>
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// 
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="stylesheet">The stylesheet to apply to the Excel document. See <see cref="Styles.StyleList.GetStylesheet()"/>.</param>
         public BigExcelWriter(Stream stream, Stylesheet stylesheet)
                 : this(stream, SpreadsheetDocumentType.Workbook, stylesheet) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, and stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, and stylesheet.
         /// </summary>
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// 
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="styleList">The <see cref="StyleList"/> from where to get the stylesheet to apply to the Excel document. Enables writing styled data using the style names.</param>
         public BigExcelWriter(Stream stream, StyleList styleList)
                 : this(stream, SpreadsheetDocumentType.Workbook, styleList) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, and stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, and stylesheet.
         /// </summary>
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -59,7 +59,7 @@ namespace BigExcelCreator
                 : this(stream, spreadsheetDocumentType, false, stylesheet) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, and stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, and stylesheet.
         /// </summary>
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -68,16 +68,16 @@ namespace BigExcelCreator
                 : this(stream, spreadsheetDocumentType, false, styleList) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, and a flag indicating whether to skip cells when they are empty.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, and empty-cell behavior.
         /// </summary>
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// 
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="skipCellWhenEmpty">A flag indicating whether to skip cells when they are empty. When <see langword="true"/>, writing an empty value to a cell moves the next cell to be written. When <see langword="false"/>, writing an empty value to a cell does nothing.</param>
         public BigExcelWriter(Stream stream, bool skipCellWhenEmpty)
             : this(stream, SpreadsheetDocumentType.Workbook, skipCellWhenEmpty) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, and a flag indicating whether to skip cells when they are empty.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, and empty-cell behavior.
         /// </summary>
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -86,15 +86,15 @@ namespace BigExcelCreator
             : this(stream, spreadsheetDocumentType, skipCellWhenEmpty, new Stylesheet()) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path and spreadsheet document type.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path and spreadsheet document type.
         /// </summary>
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// 
         /// <param name="path">The file path to write the Excel document to.</param>
         public BigExcelWriter(string path)
         : this(path, SpreadsheetDocumentType.Workbook) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path and spreadsheet document type.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path and spreadsheet document type.
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -102,8 +102,8 @@ namespace BigExcelCreator
         : this(path, spreadsheetDocumentType, false) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, and stylesheet.
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, and stylesheet.
+        /// 
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="stylesheet">The stylesheet to apply to the Excel document. See <see cref="Styles.StyleList.GetStylesheet()"/></param>
@@ -111,8 +111,8 @@ namespace BigExcelCreator
         : this(path, SpreadsheetDocumentType.Workbook, stylesheet) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, and stylesheet.
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, and stylesheet.
+        /// 
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="styleList">The <see cref="StyleList"/> from where to get the stylesheet to apply to the Excel document. Enables writing styled data using the style names.</param>
@@ -120,7 +120,7 @@ namespace BigExcelCreator
         : this(path, SpreadsheetDocumentType.Workbook, styleList) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, and stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, and stylesheet.
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -129,7 +129,7 @@ namespace BigExcelCreator
         : this(path, spreadsheetDocumentType, false, stylesheet) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, and stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, and stylesheet.
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -138,16 +138,16 @@ namespace BigExcelCreator
         : this(path, spreadsheetDocumentType, false, styleList) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, and a flag indicating whether to skip cells when they are empty.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, and empty-cell behavior.
         /// </summary>
-        /// <remarks>Initializes a new Workbook</remarks>
+        /// 
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="skipCellWhenEmpty">A flag indicating whether to skip cells when they are empty. When <see langword="true"/>, writing an empty value to a cell moves the next cell to be written. When <see langword="false"/>, writing an empty value to a cell does nothing.</param>
         public BigExcelWriter(string path, bool skipCellWhenEmpty)
             : this(path, SpreadsheetDocumentType.Workbook, skipCellWhenEmpty) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, and a flag indicating whether to skip cells when they are empty.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, and empty-cell behavior.
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -156,7 +156,7 @@ namespace BigExcelCreator
             : this(path, spreadsheetDocumentType, skipCellWhenEmpty, new Stylesheet()) { }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, a flag indicating whether to skip cells when they are empty, and a stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, empty-cell behavior, and stylesheet.
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -172,7 +172,7 @@ namespace BigExcelCreator
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified file path, spreadsheet document type, a flag indicating whether to skip cells when they are empty, and a stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a file path, spreadsheet document type, empty-cell behavior, and stylesheet.
         /// </summary>
         /// <param name="path">The file path to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -196,7 +196,7 @@ namespace BigExcelCreator
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, a flag indicating whether to skip cells when they are empty, and a stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, empty-cell behavior, and stylesheet.
         /// </summary>
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>
@@ -212,7 +212,7 @@ namespace BigExcelCreator
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BigExcelWriter"/> class with the specified stream, spreadsheet document type, a flag indicating whether to skip cells when they are empty, and a stylesheet.
+        /// Creates a <see cref="BigExcelWriter"/> for a stream, spreadsheet document type, empty-cell behavior, and stylesheet.
         /// </summary>
         /// <param name="stream">The stream to write the Excel document to.</param>
         /// <param name="spreadsheetDocumentType">The type of the spreadsheet document (e.g., Workbook, Template).</param>

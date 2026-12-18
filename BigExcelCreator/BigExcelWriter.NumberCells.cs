@@ -34,7 +34,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         [CLSCompliant(false)]
         public void WriteNumberCell(sbyte number, string styleName)
@@ -57,7 +57,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(byte number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -79,7 +79,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(short number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -102,7 +102,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         [CLSCompliant(false)]
         public void WriteNumberCell(ushort number, string styleName)
@@ -125,7 +125,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(int number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -148,7 +148,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         [CLSCompliant(false)]
         public void WriteNumberCell(uint number, string styleName)
@@ -171,7 +171,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(long number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -194,7 +194,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         [CLSCompliant(false)]
         public void WriteNumberCell(ulong number, string styleName)
@@ -217,7 +217,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(float number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -239,7 +239,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(double number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -261,7 +261,7 @@ namespace BigExcelCreator
         /// <param name="styleName">The style name to apply to the cell.</param>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         /// <exception cref="NoOpenRowException">Thrown when there is no open row to write the cell to.</exception>
         public void WriteNumberCell(decimal number, string styleName)
             => WriteNumberCellInternal(number.ToString(CultureInfo.InvariantCulture), GetFormatFromStyleName(styleName));
@@ -298,7 +298,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         [CLSCompliant(false)]
         public void WriteNumberRow(IEnumerable<sbyte> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
@@ -334,7 +334,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<byte> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 
@@ -369,7 +369,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<short> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 
@@ -405,7 +405,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         [CLSCompliant(false)]
         public void WriteNumberRow(IEnumerable<ushort> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
@@ -441,7 +441,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<int> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 
@@ -477,7 +477,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         [CLSCompliant(false)]
         public void WriteNumberRow(IEnumerable<uint> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
@@ -513,7 +513,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<long> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 
@@ -549,7 +549,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         [CLSCompliant(false)]
         public void WriteNumberRow(IEnumerable<ulong> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
@@ -585,7 +585,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<float> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 
@@ -620,7 +620,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<double> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 
@@ -655,7 +655,7 @@ namespace BigExcelCreator
         /// <exception cref="RowAlreadyOpenException">Thrown when a row is already open. Use EndRow to close it.</exception>
         /// <exception cref="StyleListNotAvailableException">Thrown when no style list was provided to the <see cref="BigExcelWriter"/> instance.</exception>
         /// <exception cref="StyleNameMustBeProvidedException">Thrown when <paramref name="styleName"/>is empty.</exception>
-        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>"
+        /// <exception cref="StyleNameNotFoundException">Thrown when the provided style name was not found in the style list.</exception>
         public void WriteNumberRow(IEnumerable<decimal> numbers, string styleName, bool hidden = false)
             => WriteNumberRow(numbers, GetFormatFromStyleName(styleName), hidden);
 

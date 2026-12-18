@@ -44,7 +44,7 @@ namespace BigExcelCreator
         /// <param name="writeHeaderRow">If set to <c>true</c>, writes column headers as first row. Default is <c>true</c>.</param>
         /// <param name="addAutoFilterOnFirstColumn">If set to <c>true</c>, adds an autofilter to the first row. Default is <c>false</c>.</param>
         /// <param name="columns">The column definitions to use for the sheet. If not provided, columns will be generated automatically from the object type. Default is <c>null</c>.</param>
-        /// <param name="useSharedStringsOnTextData">Indicates whether to write the text values to the shared strings table. This might help reduce the output file size when the same text is shared multiple times among sheets. Default is false.</param>
+        /// <param name="useSharedStringsOnTextData">Indicates whether to write the text values to the shared strings table. This can reduce the output file size when the same text is repeated across sheets. Default is false.</param>
         /// <param name="keepSheetOpen">Indicates whether to keep the sheet open after writing the data. Default is false. Useful for further modifications, like adding data validation. You MUST call <see cref="CloseSheet"/> manually if this is set to <c>true</c>.</param>
         /// <remarks>
         /// <para>This method automatically discovers properties from type <typeparamref name="T"/> and writes them as sheet columns.</para>
@@ -86,7 +86,7 @@ namespace BigExcelCreator
         /// <param name="writeHeaderRow">If set to <c>true</c>, writes column headers as first row. Default is <c>true</c>.</param>
         /// <param name="addAutoFilterOnFirstColumn">If set to <c>true</c>, adds an autofilter to the first row. Default is <c>false</c>.</param>
         /// <param name="columns">The column definitions to use for the sheet. If not provided, columns will be generated automatically from the object type. Default is <c>null</c>.</param>
-        /// <param name="useSharedStringsOnTextData">Indicates whether to write the text values to the shared strings table. This might help reduce the output file size when the same text is shared multiple times among sheets. Default is false.</param>
+        /// <param name="useSharedStringsOnTextData">Indicates whether to write the text values to the shared strings table. This can reduce the output file size when the same text is repeated across sheets. Default is false.</param>
         /// <param name="keepSheetOpen">Indicates whether to keep the sheet open after writing the data. Default is false. Useful for further modifications, like adding data validation. You MUST call <see cref="CloseSheet"/> manually if this is set to <c>true</c>.</param>
         /// <remarks>
         /// <para>This method automatically discovers properties from type <typeparamref name="T"/> and writes them as sheet columns.</para>
